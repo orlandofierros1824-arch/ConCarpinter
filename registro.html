@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · ThCarpent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ThCarpent, ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+      <a href="index.html" class="back-link">‹ Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-layout">
+
+      <aside class="auth-side">
+        <h1>Crea tu cuenta</h1>
+        <p>Guarda tus favoritos, chatea con carpinteros y pide trabajos a medida. Si eres carpintero, publica tus muebles y servicios.</p>
+        <ul class="checks">
+          <li>Registro gratuito</li>
+          <li>Mensajes directos con carpinteros</li>
+          <li>Tus favoritos en un solo lugar</li>
+        </ul>
+        <p class="auth-slogan">Diseño simple. Madera real. Grandes proyectos.</p>
+      </aside>
+
+      <form class="form-card auth-card" id="registroForm" novalidate>
+        <h2>Registro de cuenta</h2>
+        <p class="form-sub">Completa tus datos para empezar</p>
+
+        <fieldset class="role-picker">
+          <legend>Quiero usar ThCarpent como <span class="req">*</span></legend>
+          <label class="role">
+            <input type="radio" name="rol" value="cliente" checked>
+            <span class="role-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              <strong>Cliente</strong>
+              <small>Busco muebles o servicios</small>
+            </span>
+          </label>
+          <label class="role">
+            <input type="radio" name="rol" value="carpintero">
+            <span class="role-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7 3-3 3 3-3 3zM15.5 8.5 5 19a2 2 0 0 0 3 3l10.500-10.500"/></svg>
+              <strong>Carpintero</strong>
+              <small>Quiero publicar mi trabajo</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label for="nombre">Nombre completo <span class="req">*</span></label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Juan Pérez" required>
+          <p class="error" data-for="nombre"></p>
+        </div>
+
+        <div class="field">
+          <label for="correo">Correo electrónico <span class="req">*</span></label>
+          <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+          <p class="error" data-for="correo"></p>
+        </div>
+
+        <div class="field">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="33 1234 5678">
+        </div>
+
+        <div class="field" id="campoTaller" hidden>
+          <label for="taller">Nombre de tu taller</label>
+          <input id="taller" name="taller" type="text" placeholder="Ej. Carpintería Ramírez">
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña <span class="req">*</span></label>
+          <div class="pass-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+            <button type="button" class="pass-toggle" data-target="password" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+          <div class="strength" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p class="hint" id="strengthText">Usa letras, números y un símbolo.</p>
+          <p class="error" data-for="password"></p>
+        </div>
+
+        <div class="field">
+          <label for="password2">Confirmar contraseña <span class="req">*</span></label>
+          <div class="pass-wrap">
+            <input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" required>
+            <button type="button" class="pass-toggle" data-target="password2" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+          <p class="error" data-for="password2"></p>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" id="terminos" required>
+            <span>Acepto los <a href="#">términos y condiciones</a> y el <a href="#">aviso de privacidad</a>.</span>
+          </label>
+          <p class="error" data-for="terminos"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+        <p class="form-note" id="formStatus" role="status"></p>
+
+        <p class="auth-alt">¿Ya tienes cuenta? <a href="login.html" id="toLogin">Iniciar sesión</a></p>
+        <p class="form-note">* Campos obligatorios</p>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('registroForm');
+      var pass = document.getElementById('password');
+      var strengthBars = form.querySelectorAll('.strength span');
+      var strengthText = document.getElementById('strengthText');
+      var campoTaller = document.getElementById('campoTaller');
+      var nx = location.search.match(/[?&]next=[^&]*/);
+      if (nx) document.getElementById('toLogin').href = 'login.html?' + nx[0].slice(1);
+
+      /* Mostrar u ocultar contraseña */
+      form.querySelectorAll('.pass-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var input = document.getElementById(btn.dataset.target);
+          var show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.textContent = show ? 'Ocultar' : 'Mostrar';
+          btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        });
+      });
+
+      /* Campo de taller solo para carpinteros */
+      form.querySelectorAll('input[name="rol"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          campoTaller.hidden = form.rol.value !== 'carpintero';
+        });
+      });
+
+      /* Fuerza de contraseña */
+      var labels = ['Muy débil', 'Débil', 'Aceptable', 'Buena', 'Fuerte'];
+      pass.addEventListener('input', function () {
+        var v = pass.value, score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+        if (/\d/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        strengthBars.forEach(function (b, i) { b.className = i < score ? 'on s' + score : ''; });
+        strengthText.textContent = v ? 'Seguridad: ' + labels[score] : 'Usa letras, números y un símbolo.';
+      });
+
+      function setError(name, msg) {
+        var el = form.querySelector('.error[data-for="' + name + '"]');
+        if (el) el.textContent = msg || '';
+        var input = document.getElementById(name);
+        if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        return !msg;
+      }
+
+      function validate() {
+        var ok = true;
+        ok = setError('nombre', form.nombre.value.trim().length < 3 ? 'Escribe tu nombre completo.' : '') && ok;
+        ok = setError('correo', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.correo.value) ? 'Escribe un correo válido.' : '') && ok;
+        ok = setError('password', pass.value.length < 8 ? 'La contraseña debe tener al menos 8 caracteres.' : '') && ok;
+        ok = setError('password2', form.password2.value !== pass.value ? 'Las contraseñas no coinciden.' : '') && ok;
+        ok = setError('terminos', !form.terminos.checked ? 'Debes aceptar los términos para continuar.' : '') && ok;
+        return ok;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var status = document.getElementById('formStatus');
+        if (!validate()) {
+          status.textContent = 'Revisa los campos marcados.';
+          return;
+        }
+        /* Aquí conecta con tu backend (fetch a tu API).
+           Por ahora la sesión se guarda en el navegador. */
+        var rol = form.rol.value;
+        try {
+          localStorage.setItem('thcarpent_rol', rol);
+          localStorage.setItem('thcarpent_nombre', form.nombre.value.trim());
+          localStorage.setItem('thcarpent_taller', form.taller.value.trim());
+          var cuentas = JSON.parse(localStorage.getItem('thcarpent_cuentas') || '[]');
+          var correo = form.correo.value.trim().toLowerCase();
+          cuentas = cuentas.filter(function (c) { return c.correo !== correo; });
+          cuentas.push({ correo: correo, nombre: form.nombre.value.trim(), rol: rol, taller: form.taller.value.trim() });
+          localStorage.setItem('thcarpent_cuentas', JSON.stringify(cuentas));
+        } catch (err) {}
+        status.textContent = 'Cuenta creada. ¡Bienvenido a ThCarpent!';
+        setTimeout(function () {
+          var next = new URLSearchParams(location.search).get('next');
+          var safe = next && /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next);
+          location.href = safe && rol === 'cliente' ? next : (rol === 'carpintero' ? 'carpintero.html' : 'cliente.html');
+        }, 900);
+      });
+    })();
+  </script>
+
+</body>
+</html>

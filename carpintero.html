@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" data-rol="carpintero">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel (Carpintero) · ThCarpent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="carpintero.html" class="brand" aria-label="ThCarpent, inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+      <a href="publicar.html" class="btn btn-primary btn-sm header-cta">Publicar producto</a>
+      <span class="user-chip" title="Tu cuenta"><span class="avatar" data-user-initial>U</span><span class="user-name" data-user-first>Usuario</span></span>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Menú principal" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Menú</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="carpintero.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Mi panel
+      </a>
+      <a href="publicar.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publicar producto
+      </a>
+      <a href="carpintero.html#publicaciones">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Mis publicaciones
+      </a>
+      <a href="mensajes.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.5A8 8 0 1 1 21 12z"/></svg>Mensajes
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mi perfil
+      </a>
+      <a href="index.html" data-logout>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar sesión
+      </a>
+    </nav>
+    <p class="drawer-foot">Diseño simple. Madera real.<br>Grandes proyectos.</p>
+  </aside>
+
+  <main id="inicio">
+    <section class="welcome">
+      <div class="container welcome-inner">
+        <div>
+          <p class="eyebrow">Cuenta de carpintero</p>
+          <h1>Hola, <span data-user-first>Usuario</span></h1>
+          <p class="welcome-sub">Administra tus publicaciones y atiende a tus clientes.</p>
+        </div>
+        <a href="publicar.html" class="btn btn-primary">Publicar producto</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats">
+          <div class="stat"><strong id="statPubs">0</strong><span>Publicaciones</span></div>
+          <div class="stat"><strong>0</strong><span>Mensajes nuevos</span></div>
+          <div class="stat"><strong>—</strong><span>Valoración</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="publicaciones">
+      <div class="container">
+        <div class="section-head"><h2>Mis publicaciones</h2><a href="publicar.html" class="link-more">Nueva ›</a></div>
+        <ul class="pub-list" id="pubList"></ul>
+        <div class="empty" id="pubEmpty">
+          <p><strong>Aún no tienes publicaciones.</strong></p>
+          <p>Sube tu primer mueble o servicio para que los clientes puedan encontrarlo.</p>
+          <a href="publicar.html" class="btn btn-primary">Publicar producto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">ThCarpent</p>
+        <p class="footer-tag">Muebles y servicios de carpintería</p>
+      </div>
+      <div class="footer-slogan">
+        <p>Diseño simple.</p><p>Madera real.</p><p>Grandes proyectos.</p>
+        <span class="amber-line"></span>
+      </div>
+      <p class="footer-copy">© 2026 ThCarpent. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <a href="carpintero.html" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Panel</a>
+    <a href="publicar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publicar</a>
+    <a href="mensajes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.5A8 8 0 1 1 21 12z"/></svg>Mensajes</a>
+    <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a>
+  </nav>
+
+  <script>
+    (function () {
+      var list = document.getElementById('pubList');
+      var empty = document.getElementById('pubEmpty');
+      var items = [];
+      try { items = JSON.parse(localStorage.getItem('thcarpent_publicaciones') || '[]'); } catch (e) {}
+
+      document.getElementById('statPubs').textContent = items.length;
+      if (!items.length) return;
+      empty.hidden = true;
+
+      items.slice().reverse().forEach(function (p) {
+        var li = document.createElement('li'); li.className = 'pub-item';
+        var thumb = document.createElement('div'); thumb.className = 'pub-thumb';
+        var info = document.createElement('div'); info.className = 'pub-info';
+        var h = document.createElement('h3'); h.textContent = p.nombre;
+        var meta = document.createElement('p'); meta.className = 'rating';
+        meta.textContent = p.categoria + ' · ' + Number(p.precio).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+        info.appendChild(h); info.appendChild(meta);
+        var pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = p.disponibilidad;
+        li.appendChild(thumb); li.appendChild(info); li.appendChild(pill);
+        list.appendChild(li);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThCarpent · Muebles y servicios de carpintería</title>
+  <meta name="description" content="Muebles de madera, puertas y servicios de carpintería a medida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="#inicio" class="brand" aria-label="ThCarpent, inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+
+      <div class="header-actions" data-auth="out">
+        <a href="login.html" class="btn btn-header-ghost btn-sm">Iniciar sesión</a>
+        <a href="registro.html" class="btn btn-primary btn-sm">Crear cuenta</a>
+      </div>
+      <div class="header-actions" data-auth="in">
+        <a href="#" data-home class="btn btn-primary btn-sm">Mi cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ DESPLEGABLE (izquierda) -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Menú principal" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Menú</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio
+      </a>
+      <a href="catalogo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Categorías
+      </a>
+      <a href="#destacados">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Productos destacados
+      </a>
+      <a href="#contacto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.5A8 8 0 1 1 21 12z"/></svg>Contacto
+      </a>
+      <a href="login.html" data-auth="out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4v18h-4M10 17l5-5-5-5M15 12H3"/></svg>Iniciar sesión
+      </a>
+      <a href="registro.html" data-auth="out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Crear cuenta
+      </a>
+    </nav>
+    <p class="drawer-foot">Diseño simple. Madera real.<br>Grandes proyectos.</p>
+  </aside>
+
+  <main id="inicio">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Diseño simple.<br>Madera real.<br>Grandes proyectos.</h1>
+          <p>Encuentra muebles, puertas y trabajos a medida de carpinteros de tu zona, o publica los tuyos para que más clientes los vean.</p>
+
+          <form class="search" role="search" onsubmit="return false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" placeholder="Buscar productos o servicios..." aria-label="Buscar productos o servicios">
+          </form>
+
+          <div class="hero-actions">
+            <a href="catalogo.html" class="btn btn-primary">Explorar catálogo</a>
+            <a href="registro.html" class="btn btn-ghost">Soy carpintero</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-photo"></div>
+          <div class="hero-badge">
+            <strong>4.8</strong>
+            <span>Valoración promedio de nuestros carpinteros</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-head">
+          <h2>Categorías</h2>
+          <a href="catalogo.html" class="link-more">Ver todas ›</a>
+        </div>
+
+        <div class="categories">
+          <a href="catalogo.html?cat=sillas" class="cat-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6h16v18H16zM14 24h20v5H14zM16 29v13M32 29v13"/></svg>
+            <span>Sillas</span>
+          </a>
+          <a href="catalogo.html?cat=mesas" class="cat-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16h36v5H6zM11 21v20M37 21v20"/></svg>
+            <span>Mesas</span>
+          </a>
+          <a href="catalogo.html?cat=puertas" class="cat-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h22v36H13zM19 12h10v12H19zM19 30h10v8H19z"/><circle cx="31" cy="25" r="1" fill="currentColor"/></svg>
+            <span>Puertas</span>
+          </a>
+          <a href="personalizado.html" class="cat-card is-custom">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 6 5.2 12.6 13.6 1.1-10.4 8.9 3.2 13.3L24 34.5 12.4 41.9l3.2-13.3L5.2 19.7l13.6-1.1z"/></svg>
+            <span>Personalizado</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="section section-tint" id="destacados">
+      <div class="container">
+        <div class="section-head">
+          <h2>Productos destacados</h2>
+          <a href="catalogo.html" class="link-more">Ver todas ›</a>
+        </div>
+
+        <div class="products">
+          <article class="product-card" data-id="mesa-comedor">
+            <div class="product-img img-mesa" role="img" aria-label="Mesa de comedor de madera">
+              <button class="fav" type="button" aria-pressed="false" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></button>
+            </div>
+            <div class="product-body">
+              <h3>Mesa de comedor</h3>
+              <p class="price">$2,500 MXN</p>
+              <p class="rating"><span class="star">★</span> 4.8 <span class="count">(24)</span></p>
+              <a href="#" class="btn btn-outline btn-block">Ver detalles</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="estanteria">
+            <div class="product-img img-estanteria" role="img" aria-label="Estantería de madera">
+              <button class="fav" type="button" aria-pressed="false" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></button>
+            </div>
+            <div class="product-body">
+              <h3>Estantería</h3>
+              <p class="price">$1,800 MXN</p>
+              <p class="rating"><span class="star">★</span> 4.6 <span class="count">(18)</span></p>
+              <a href="#" class="btn btn-outline btn-block">Ver detalles</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="silla-madera">
+            <div class="product-img img-silla" role="img" aria-label="Silla de madera">
+              <button class="fav" type="button" aria-pressed="false" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></button>
+            </div>
+            <div class="product-body">
+              <h3>Silla de madera</h3>
+              <p class="price">$1,200 MXN</p>
+              <p class="rating"><span class="star">★</span> 4.7 <span class="count">(12)</span></p>
+              <a href="#" class="btn btn-outline btn-block">Ver detalles</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="center">
+          <a href="catalogo.html" class="btn btn-primary btn-wide">Explorar catálogo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE -->
+  <footer class="site-footer" id="contacto">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">ThCarpent</p>
+        <p class="footer-tag">Muebles y servicios de carpintería</p>
+      </div>
+      <div class="footer-slogan">
+        <p>Diseño simple.</p>
+        <p>Madera real.</p>
+        <p>Grandes proyectos.</p>
+        <span class="amber-line"></span>
+      </div>
+      <p class="footer-copy">© 2026 ThCarpent. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- NAVEGACIÓN INFERIOR (solo móvil) -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <a href="#inicio" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio
+    </a>
+    <a href="catalogo.html?favoritos=1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>Favoritos
+    </a>
+    <a href="mensajes.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.800 7L3 21l2-5.500A8 8 0 1 1 21 12z"/></svg>Mensajes
+    </a>
+    <a href="login.html" data-auth="out">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Entrar
+    </a>
+    <a href="#" data-home data-auth="in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil
+    </a>
+  </nav>
+
+
+</body>
+</html>

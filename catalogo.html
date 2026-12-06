@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo · ThCarpent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" data-home class="brand" aria-label="ThCarpent, inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+      <div class="header-actions" data-auth="out">
+        <a href="login.html" class="btn btn-header-ghost btn-sm">Iniciar sesión</a>
+        <a href="registro.html" class="btn btn-primary btn-sm">Crear cuenta</a>
+      </div>
+      <span class="user-chip" data-auth="in" title="Tu cuenta"><span class="avatar" data-user-initial>U</span><span class="user-name" data-user-first>Usuario</span></span>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Menú principal" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">Menú</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a>
+      <a href="catalogo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Catálogo y categorías</a>
+      <a href="catalogo.html?favoritos=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Mis favoritos</a>
+      <a href="personalizado.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2"/></svg>Pedido personalizado</a>
+      <a href="mensajes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.5A8 8 0 1 1 21 12z"/></svg>Mensajes</a>
+      <a href="login.html" data-auth="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4v18h-4M10 17l5-5-5-5M15 12H3"/></svg>Iniciar sesión</a>
+      <a href="registro.html" data-auth="out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Crear cuenta</a>
+      <a href="#" data-auth="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mi perfil</a>
+      <a href="index.html" data-logout data-auth="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar sesión</a>
+    </nav>
+    <p class="drawer-foot">Diseño simple. Madera real.<br>Grandes proyectos.</p>
+  </aside>
+
+  <main>
+    <section class="welcome">
+      <div class="container">
+        <p class="eyebrow">Catálogo</p>
+        <h1>Todos los productos</h1>
+        <p class="welcome-sub">Busca un mueble en específico, filtra por categoría o revisa tus favoritos.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:16px">
+      <div class="container">
+        <div class="toolbar">
+          <form class="search" role="search" onsubmit="return false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" id="q" placeholder="Buscar un mueble (ej. mesa, sofá, puerta)..." aria-label="Buscar un mueble">
+          </form>
+          <button type="button" class="fav-filter" id="favFilter" aria-pressed="false" data-requires-login data-login-msg="ver tus favoritos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+            Favoritos
+          </button>
+        </div>
+
+        <div class="section-head" style="margin-top:28px"><h2>Categorías</h2></div>
+        <div class="categories" id="cats">
+          <button type="button" class="cat-card" data-cat="sillas" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6h16v18H16zM14 24h20v5H14zM16 29v13M32 29v13"/></svg><span>Sillas</span></button>
+          <button type="button" class="cat-card" data-cat="sofas" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20V10a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v10M9 22a3 3 0 0 1 6 0v6h18v-6a3 3 0 0 1 6 0v10H9zM13 32v9M35 32v9"/></svg><span>Sofás</span></button>
+          <button type="button" class="cat-card" data-cat="mesas" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16h36v5H6zM11 21v20M37 21v20"/></svg><span>Mesas</span></button>
+          <button type="button" class="cat-card" data-cat="closets" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h30v37H9zM24 5v37M20 24v4M28 24v4"/></svg><span>Clósets</span></button>
+          <button type="button" class="cat-card" data-cat="puertas" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h22v36H13zM19 12h10v12H19zM19 30h10v8H19z"/><circle cx="31" cy="25" r="1" fill="currentColor"/></svg><span>Puertas</span></button>
+          <button type="button" class="cat-card" data-cat="camas" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38V14M6 30h36v8M42 30v-8a4 4 0 0 0-4-4H20v12M11 26a3 3 0 1 0 .01 0"/></svg><span>Camas</span></button>
+          <button type="button" class="cat-card" data-cat="cocina" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v14H8zM8 26h32v16H8zM24 8v14M24 26v16M20 15v2M28 15v2M20 34v2M28 34v2"/></svg><span>Cocina</span></button>
+          <a href="personalizado.html" class="cat-card is-custom"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 6 5.2 12.6 13.6 1.1-10.4 8.9 3.2 13.3L24 34.5 12.4 41.9l3.2-13.3L5.2 19.7l13.6-1.1z"/></svg><span>Personalizado</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container">
+        <div class="results-bar">
+          <p id="count" role="status"></p>
+          <button type="button" class="link-btn" id="clear" hidden>Quitar filtros</button>
+        </div>
+        <div class="products" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <p><strong id="emptyTitle">No encontramos productos</strong></p>
+          <p id="emptyText">Prueba con otra búsqueda o quita los filtros.</p>
+          <button type="button" class="btn btn-primary" id="emptyClear">Quitar filtros</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <a href="index.html" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a>
+    <a href="catalogo.html?favoritos=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Favoritos</a>
+    <a href="mensajes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.5A8 8 0 1 1 21 12z"/></svg>Mensajes</a>
+    <a href="login.html" data-auth="out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Entrar</a>
+    <a href="#" data-auth="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a>
+  </nav>
+
+  <script>
+    (function () {
+      var LABEL = { sillas: 'Sillas', sofas: 'Sofás', mesas: 'Mesas', closets: 'Clósets', puertas: 'Puertas', camas: 'Camas', cocina: 'Cocina' };
+
+      /* Productos de ejemplo. Cuando tengas backend, estos datos vendrán de tu API. */
+      var PRODUCTOS = [
+        { id: 'silla-madera',     cat: 'sillas',  n: 'Silla de madera',               p: 1200, r: 4.7, v: 12, img: 'img-silla' },
+        { id: 'silla-tejida',     cat: 'sillas',  n: 'Silla con respaldo tejido',     p: 1450, r: 4.5, v: 9 },
+        { id: 'banco-barra',      cat: 'sillas',  n: 'Banco alto de barra',           p: 950,  r: 4.4, v: 7 },
+        { id: 'sofa-3',           cat: 'sofas',   n: 'Sofá de tres plazas',           p: 8900, r: 4.9, v: 15 },
+        { id: 'sillon',           cat: 'sofas',   n: 'Sillón individual',             p: 4200, r: 4.6, v: 11 },
+        { id: 'loveseat',         cat: 'sofas',   n: 'Love seat con base de madera',  p: 6300, r: 4.7, v: 8 },
+        { id: 'mesa-comedor',     cat: 'mesas',   n: 'Mesa de comedor',               p: 2500, r: 4.8, v: 24, img: 'img-mesa' },
+        { id: 'mesa-centro',      cat: 'mesas',   n: 'Mesa de centro',                p: 1400, r: 4.5, v: 13 },
+        { id: 'escritorio',       cat: 'mesas',   n: 'Escritorio de madera',          p: 2100, r: 4.6, v: 10 },
+        { id: 'estanteria',       cat: 'closets', n: 'Estantería',                    p: 1800, r: 4.6, v: 18, img: 'img-estanteria' },
+        { id: 'closet-2p',        cat: 'closets', n: 'Clóset de dos puertas',         p: 6500, r: 4.8, v: 14 },
+        { id: 'comoda',           cat: 'closets', n: 'Cómoda de cuatro cajones',      p: 3800, r: 4.7, v: 16 },
+        { id: 'puerta-entrada',   cat: 'puertas', n: 'Puerta de entrada',             p: 4800, r: 4.9, v: 20 },
+        { id: 'puerta-interior',  cat: 'puertas', n: 'Puerta de interior',            p: 2300, r: 4.5, v: 17 },
+        { id: 'puerta-granero',   cat: 'puertas', n: 'Puerta corrediza tipo granero', p: 3900, r: 4.7, v: 9 },
+        { id: 'cama-matrimonial', cat: 'camas',   n: 'Cama matrimonial',              p: 5500, r: 4.8, v: 19 },
+        { id: 'cama-individual',  cat: 'camas',   n: 'Cama individual',               p: 3200, r: 4.6, v: 12 },
+        { id: 'litera',           cat: 'camas',   n: 'Litera con escalera',           p: 6900, r: 4.7, v: 6 },
+        { id: 'alacena',          cat: 'cocina',  n: 'Alacena de pared',              p: 3600, r: 4.5, v: 8 },
+        { id: 'cocina-integral',  cat: 'cocina',  n: 'Módulo de cocina integral',     p: 9800, r: 4.9, v: 13 },
+        { id: 'isla-cocina',      cat: 'cocina',  n: 'Isla de cocina con banquillos', p: 5200, r: 4.6, v: 7 },
+        { id: 'especiero',        cat: 'cocina',  n: 'Repisa especiero',              p: 650,  r: 4.4, v: 21 }
+      ];
+
+      var HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+      var $ = function (id) { return document.getElementById(id); };
+      var grid = $('grid'), count = $('count'), empty = $('empty'), clearBtn = $('clear');
+      var q = $('q'), favBtn = $('favFilter'), cats = $('cats');
+
+      var params = new URLSearchParams(location.search);
+      var state = {
+        q: params.get('q') || '',
+        cat: LABEL[params.get('cat')] ? params.get('cat') : '',
+        fav: params.get('favoritos') === '1'
+      };
+      q.value = state.q;
+      /* Visitante sin sesión: los favoritos piden iniciar sesión */
+      if (!ThCarpent.rol && state.fav) { state.fav = false; ThCarpent.askLogin('ver tus favoritos'); }
+
+      function money(n) { return '$' + n.toLocaleString('es-MX'); }
+
+      function card(x, i) {
+        var cls = x.img || ('wood-' + ((i % 6) + 1));
+        return '<article class="product-card" data-id="' + x.id + '">' +
+          '<div class="product-img ' + cls + '" role="img" aria-label="' + x.n + '">' +
+          '<button class="fav" type="button" aria-pressed="false" aria-label="Guardar en favoritos">' + HEART + '</button></div>' +
+          '<div class="product-body"><p class="cat-tag">' + LABEL[x.cat] + '</p><h3>' + x.n + '</h3>' +
+          '<p class="price">' + money(x.p) + ' MXN</p>' +
+          '<p class="rating"><span class="star">★</span> ' + x.r.toFixed(1) + ' <span class="count">(' + x.v + ')</span></p>' +
+          '<a href="#" class="btn btn-outline btn-block">Ver detalles</a></div></article>';
+      }
+
+      function render() {
+        var favs = ThCarpent.favs();
+        var term = ThCarpent.norm(state.q);
+        var list = PRODUCTOS.filter(function (x) {
+          if (state.cat && x.cat !== state.cat) return false;
+          if (state.fav && favs.indexOf(x.id) === -1) return false;
+          if (term && ThCarpent.norm(x.n + ' ' + LABEL[x.cat]).indexOf(term) === -1) return false;
+          return true;
+        });
+
+        grid.innerHTML = list.map(card).join('');
+        ThCarpent.syncFavs(grid);
+
+        var filtered = state.q || state.cat || state.fav;
+        clearBtn.hidden = !filtered;
+        count.textContent = list.length + (list.length === 1 ? ' producto' : ' productos') +
+          (state.cat ? ' en ' + LABEL[state.cat] : '') + (state.fav ? ' en favoritos' : '');
+
+        empty.hidden = list.length > 0;
+        if (!list.length) {
+          var sinFavs = state.fav && !favs.length;
+          $('emptyTitle').textContent = sinFavs ? 'Aún no tienes favoritos' : 'No encontramos productos';
+          $('emptyText').textContent = sinFavs ? 'Toca el corazón de un producto para guardarlo aquí.' : 'Prueba con otra búsqueda o quita los filtros.';
+        }
+
+        favBtn.setAttribute('aria-pressed', String(state.fav));
+        cats.querySelectorAll('button[data-cat]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat));
+        });
+      }
+
+      function clearAll() { state.q = ''; state.cat = ''; state.fav = false; q.value = ''; render(); }
+
+      q.addEventListener('input', function () { state.q = q.value; render(); });
+      favBtn.addEventListener('click', function () { state.fav = !state.fav; render(); });
+      cats.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-cat]');
+        if (!b) return;
+        state.cat = state.cat === b.dataset.cat ? '' : b.dataset.cat;
+        render();
+      });
+      clearBtn.addEventListener('click', clearAll);
+      $('emptyClear').addEventListener('click', clearAll);
+      /* Si quitas un favorito mientras filtras por favoritos, se actualiza la lista */
+      document.addEventListener('favschange', function () { if (state.fav) render(); });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

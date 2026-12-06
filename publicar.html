@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" data-rol="carpintero">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar producto · ThCarpent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="carpintero.html" class="brand" aria-label="ThCarpent, volver al panel">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+      <a href="carpintero.html" class="back-link">‹ Volver a mi panel</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-layout">
+      <aside class="auth-side">
+        <h1>Publicar producto</h1>
+        <p>Agrega fotos, precio y disponibilidad. Tu publicación aparecerá en tu panel y los clientes podrán escribirte.</p>
+        <ul class="checks">
+          <li>Describe materiales y dimensiones</li>
+          <li>Usa fotos claras y con buena luz</li>
+          <li>Indica si tienes el producto disponible o bajo pedido</li>
+        </ul>
+      </aside>
+
+      <form class="form-card" id="pubForm">
+        <h2 class="form-title">Publicar producto</h2>
+        <p class="form-sub">Completa los datos de tu publicación</p>
+
+        <div class="field">
+          <label for="nombre">Nombre del producto <span class="req">*</span></label>
+          <input id="nombre" type="text" placeholder="Ej. Mesa de comedor" required>
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoría <span class="req">*</span></label>
+          <select id="categoria" required>
+            <option value="" selected disabled>Seleccionar categoría</option>
+            <option>Muebles</option><option>Puertas</option><option>Servicios</option><option>Personalizados</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="descripcion">Descripción <span class="req">*</span></label>
+          <textarea id="descripcion" rows="3" placeholder="Describe materiales, dimensiones y características..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="precio">Precio (MXN) <span class="req">*</span></label>
+          <input id="precio" type="number" min="0" step="0.01" placeholder="$ 0.00" required>
+        </div>
+
+        <div class="field">
+          <label for="fotos">Fotografías <span class="req">*</span></label>
+          <label class="upload" for="fotos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <strong>Agregar fotografías</strong>
+            <small>Formatos JPG o PNG</small>
+          </label>
+          <input id="fotos" type="file" accept="image/png, image/jpeg" multiple class="visually-hidden">
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="field">
+          <label for="disponibilidad">Disponibilidad <span class="req">*</span></label>
+          <select id="disponibilidad">
+            <option>Disponible</option><option>Bajo pedido</option><option>Agotado</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Publicar producto</button>
+        <p class="form-note">* Campos obligatorios</p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var fotos = document.getElementById('fotos');
+      var thumbs = document.getElementById('thumbs');
+      fotos.addEventListener('change', function () {
+        thumbs.innerHTML = '';
+        Array.prototype.slice.call(fotos.files, 0, 6).forEach(function (f) {
+          var img = document.createElement('img');
+          img.src = URL.createObjectURL(f); img.alt = f.name;
+          thumbs.appendChild(img);
+        });
+      });
+
+      document.getElementById('pubForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!fotos.files.length) { fotos.closest('.field').scrollIntoView({ behavior: 'smooth' }); alert('Agrega al menos una fotografía.'); return; }
+        /* Aquí conecta con tu backend (subida de fotos + datos).
+           Por ahora se guarda solo el texto en el navegador. */
+        var items = [];
+        try { items = JSON.parse(localStorage.getItem('thcarpent_publicaciones') || '[]'); } catch (err) {}
+        items.push({
+          nombre: document.getElementById('nombre').value.trim(),
+          categoria: document.getElementById('categoria').value,
+          descripcion: document.getElementById('descripcion').value.trim(),
+          precio: document.getElementById('precio').value,
+          disponibilidad: document.getElementById('disponibilidad').value
+        });
+        try { localStorage.setItem('thcarpent_publicaciones', JSON.stringify(items)); } catch (err) {}
+        location.href = 'carpintero.html#publicaciones';
+      });
+    })();
+  </script>
+</body>
+</html>

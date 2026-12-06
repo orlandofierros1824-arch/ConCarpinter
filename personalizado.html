@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es" data-rol="cliente">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedido personalizado · ThCarpent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body class="auth-body">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="cliente.html" class="brand" aria-label="ThCarpent, volver al inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+      <a href="catalogo.html" class="back-link">‹ Volver al catálogo</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-layout">
+
+      <aside class="auth-side">
+        <p class="eyebrow">Pedido personalizado</p>
+        <h1>Diseña tu mueble a medida</h1>
+        <p>Cuéntanos qué necesitas. Tu pedido se enviará al carpintero y podrán afinar los detalles por mensaje.</p>
+        <ul class="checks">
+          <li>Elige el tipo de mueble y sus medidas</li>
+          <li>Escoge la madera y mira cómo luce</li>
+          <li>Conversa directo con el carpintero</li>
+        </ul>
+      </aside>
+
+      <form class="form-card" id="pedidoForm">
+        <h2 class="form-title">Datos de tu mueble</h2>
+        <p class="form-sub">Completa el formulario para enviarlo al carpintero</p>
+
+        <div class="field">
+          <label for="tipo">Tipo de mueble <span class="req">*</span></label>
+          <select id="tipo" required>
+            <option value="" selected disabled>Seleccionar tipo de mueble</option>
+            <option>Silla</option><option>Sofá</option><option>Mesa</option><option>Clóset</option>
+            <option>Puerta</option><option>Cama</option><option>Mueble de cocina</option><option>Otro</option>
+          </select>
+        </div>
+
+        <fieldset class="field measures">
+          <legend>Medidas en centímetros <span class="req">*</span></legend>
+          <div class="measures-grid">
+            <label>Alto<input id="alto" type="number" min="1" step="0.1" placeholder="0" required></label>
+            <label>Ancho<input id="ancho" type="number" min="1" step="0.1" placeholder="0" required></label>
+            <label>Profundidad<input id="prof" type="number" min="1" step="0.1" placeholder="0" required></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="madera">Tipo de madera <span class="req">*</span></label>
+          <div class="wood-row">
+            <div class="combo">
+              <input id="madera" type="text" role="combobox" aria-expanded="false" aria-controls="woodList" aria-autocomplete="list" autocomplete="off" placeholder="Elige o escribe una madera" required>
+              <ul id="woodList" role="listbox" hidden></ul>
+            </div>
+            <div class="wood-preview" aria-live="polite">
+              <div class="wood-swatch" id="woodSwatch" role="img" aria-label="Muestra de la madera elegida"></div>
+              <p id="woodName">Sin elegir</p>
+            </div>
+          </div>
+          <p class="hint" id="woodDesc">Toca el campo para ver las maderas disponibles.</p>
+        </div>
+
+        <div class="field">
+          <label for="descripcion">Descripción breve <span class="req">*</span></label>
+          <textarea id="descripcion" rows="4" maxlength="300" placeholder="Ej. Mesa para 6 personas con acabado mate y patas rectas." required></textarea>
+          <p class="hint"><span id="chars">0</span>/300 caracteres</p>
+        </div>
+
+        <div class="field">
+          <label for="carpintero">Enviar a</label>
+          <select id="carpintero">
+            <option>Cualquier carpintero disponible</option>
+            <option>Carpintería Ramírez</option>
+            <option>Taller Hernández</option>
+            <option>Maderas del Valle</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Enviar a carpintero</button>
+        <p class="form-note">* Campos obligatorios</p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var input = $('madera'), list = $('woodList'), swatch = $('woodSwatch'), nameEl = $('woodName'), desc = $('woodDesc');
+      var woods = ThCarpent.maderas, active = -1;
+
+      /* ---- Sugerencias de madera ---- */
+      function renderList(filter) {
+        var k = ThCarpent.norm(filter);
+        var items = woods.filter(function (w) { return !k || ThCarpent.norm(w.n).indexOf(k) > -1; });
+        list.innerHTML = '';
+        active = -1;
+        items.forEach(function (w, i) {
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.id = 'wood-' + i;
+          var dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = ThCarpent.woodBg(w);
+          var t = document.createElement('span'); t.className = 'opt-text';
+          var b = document.createElement('strong'); b.textContent = w.n;
+          var s = document.createElement('small'); s.textContent = w.d;
+          t.appendChild(b); t.appendChild(s);
+          li.appendChild(dot); li.appendChild(t);
+          li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(w); });
+          list.appendChild(li);
+        });
+        if (!items.length) {
+          var li = document.createElement('li'); li.className = 'none';
+          li.textContent = 'Otra madera: se enviará tal como la escribiste.';
+          list.appendChild(li);
+        }
+        open(true);
+      }
+      function open(v) { list.hidden = !v; input.setAttribute('aria-expanded', String(v)); }
+      function highlight(i) {
+        var opts = list.querySelectorAll('[role="option"]');
+        if (!opts.length) return;
+        active = (i + opts.length) % opts.length;
+        opts.forEach(function (o, n) { o.classList.toggle('active', n === active); });
+        input.setAttribute('aria-activedescendant', opts[active].id);
+        opts[active].scrollIntoView({ block: 'nearest' });
+      }
+      function choose(w) { input.value = w.n; open(false); preview(); }
+
+      /* ---- Imagen de la madera elegida ---- */
+      function preview() {
+        var w = ThCarpent.findWood(input.value);
+        swatch.style.background = ThCarpent.woodBg(w);
+        if (w) { nameEl.textContent = w.n; desc.textContent = w.d; }
+        else if (input.value.trim()) { nameEl.textContent = 'Otra madera'; desc.textContent = 'No tenemos una muestra de esa madera; el carpintero la confirmará contigo.'; }
+        else { nameEl.textContent = 'Sin elegir'; desc.textContent = 'Toca el campo para ver las maderas disponibles.'; }
+      }
+
+      input.addEventListener('focus', function () { renderList(''); });
+      input.addEventListener('click', function () { if (list.hidden) renderList(''); });
+      input.addEventListener('input', function () { renderList(input.value); preview(); });
+      input.addEventListener('blur', function () { open(false); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) renderList(input.value); else highlight(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
+        else if (e.key === 'Enter' && !list.hidden && active > -1) {
+          e.preventDefault();
+          var name = list.querySelectorAll('[role="option"]')[active].querySelector('strong').textContent;
+          choose(ThCarpent.findWood(name));
+        }
+        else if (e.key === 'Escape') open(false);
+      });
+      preview();
+
+      /* ---- Contador de la descripción ---- */
+      $('descripcion').addEventListener('input', function (e) { $('chars').textContent = e.target.value.length; });
+
+      /* ---- Enviar: crea la conversación y abre mensajería ---- */
+      $('pedidoForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pedido = {
+          tipo: $('tipo').value,
+          alto: $('alto').value, ancho: $('ancho').value, prof: $('prof').value,
+          madera: input.value.trim(),
+          descripcion: $('descripcion').value.trim()
+        };
+        /* Aquí conecta con tu backend para guardar el pedido y notificar al carpintero.
+           Por ahora la conversación se guarda en este navegador. */
+        var chats = ThCarpent.read('thcarpent_chats', []);
+        var id = 'c' + Date.now();
+        chats.push({
+          id: id,
+          cliente: ThCarpent.nombre,
+          carpintero: $('carpintero').value,
+          mensajes: [{ de: 'cliente', tipo: 'pedido', pedido: pedido, t: Date.now() }]
+        });
+        ThCarpent.write('thcarpent_chats', chats);
+        location.href = 'mensajes.html?chat=' + id;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · ThCarpent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-body">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ThCarpent, ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 43 14v20L24 45 5 34V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M16 15v19M16 25l13-9M19 26l11 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ThCarpent</span>
+          <span class="brand-tag">Muebles y servicios de carpintería</span>
+        </span>
+      </a>
+      <a href="index.html" class="back-link">‹ Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-layout">
+      <aside class="auth-side">
+        <h1>Bienvenido de nuevo</h1>
+        <p>Entra a tu cuenta para ver tus favoritos, tus pedidos personalizados y tus mensajes.</p>
+        <p class="auth-slogan">Diseño simple. Madera real. Grandes proyectos.</p>
+      </aside>
+
+      <form class="form-card auth-card" id="loginForm" novalidate>
+        <h2>Iniciar sesión</h2>
+        <p class="form-sub">Ingresa con tu correo y contraseña</p>
+
+        <div class="field">
+          <label for="correo">Correo electrónico <span class="req">*</span></label>
+          <input id="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña <span class="req">*</span></label>
+          <div class="pass-wrap">
+            <input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+            <button type="button" class="pass-toggle" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+        </div>
+
+        <p class="error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Iniciar sesión</button>
+
+        <p class="auth-alt">¿Aún no tienes cuenta? <a href="registro.html" id="toRegistro">Crear cuenta</a></p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('loginForm');
+      var pass = document.getElementById('password');
+      var err = document.getElementById('loginError');
+
+      var nx = location.search.match(/[?&]next=[^&]*/);
+      if (nx) document.getElementById('toRegistro').href = 'registro.html?' + nx[0].slice(1);
+
+      form.querySelector('.pass-toggle').addEventListener('click', function (e) {
+        var show = pass.type === 'password';
+        pass.type = show ? 'text' : 'password';
+        e.target.textContent = show ? 'Ocultar' : 'Mostrar';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var correo = document.getElementById('correo').value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) || !pass.value) {
+          err.textContent = 'Escribe tu correo y tu contraseña.';
+          return;
+        }
+        /* DEMO: aquí va la validación real con tu backend (correo + contraseña).
+           Por ahora solo se busca la cuenta registrada en este navegador. */
+        var cuentas = [];
+        try { cuentas = JSON.parse(localStorage.getItem('thcarpent_cuentas') || '[]'); } catch (x) {}
+        var cuenta = cuentas.filter(function (c) { return c.correo === correo; })[0];
+        if (!cuenta) {
+          err.innerHTML = 'No encontramos una cuenta con ese correo. <a href="registro.html">Crear cuenta</a>';
+          return;
+        }
+        try {
+          localStorage.setItem('thcarpent_rol', cuenta.rol);
+          localStorage.setItem('thcarpent_nombre', cuenta.nombre);
+          localStorage.setItem('thcarpent_taller', cuenta.taller || '');
+        } catch (x) {}
+        var next = new URLSearchParams(location.search).get('next');
+        var safe = next && /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next);
+        location.href = safe ? next : (cuenta.rol === 'carpintero' ? 'carpintero.html' : 'cliente.html');
+      });
+    })();
+  </script>
+</body>
+</html>
